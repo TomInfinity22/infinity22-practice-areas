@@ -1,0 +1,30 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131a;
+  --border: #1e1e2e;
+  --border-active: #5b5bd6;
+  --accent: #5b5bd6;
+  --accent-light: #7b7bf0;
+  --text-primary: #e8e8f0;
+  --text-secondary: #7070a0;
+  --text-number: #3a3a5c;
+  --radius: 10px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}

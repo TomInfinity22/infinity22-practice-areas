@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinity22</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --border-active: #5b5bd6;
+      --accent: #5b5bd6;
+      --accent-light: #7b7bf0;
+      --text-primary: #e8e8f0;
+      --text-secondary: #7070a0;
+      --text-number: #3a3a5c;
+      --radius: 10px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .header { padding: 40px 48px 32px; border-bottom: 1px solid var(--border); }
+    .logo { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent-light); }
+    .tagline { margin-top: 6px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .main { flex: 1; padding: 40px 48px 64px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+    .card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      padding: 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); cursor: pointer; text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      color: inherit; font-family: inherit; width: 100%;
+    }
+    .card:hover { border-color: #2e2e50; background: #16161f; transform: translateY(-1px); }
+    .card.active { border-color: var(--border-active); background: #10101e; }
+
+    .card__number { font-size: 11px; font-weight: 500; color: var(--text-number); letter-spacing: 0.08em; }
+    .card.active .card__number { color: var(--accent); }
+    .card__title { font-size: 13.5px; font-weight: 500; line-height: 1.4; }
+
+    .detail { margin-top: 32px; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .detail__inner {
+      background: var(--surface); border: 1px solid var(--border-active);
+      border-radius: var(--radius); padding: 28px 32px; max-width: 680px;
+    }
+    .detail__header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+    .detail__number { font-size: 12px; font-weight: 500; color: var(--accent); letter-spacing: 0.08em; }
+    .detail__title { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; flex: 1; }
+    .detail__close {
+      background: none; border: none; color: var(--text-secondary); font-size: 22px;
+      line-height: 1; cursor: pointer; padding: 0 4px; transition: color 0.15s; font-family: inherit;
+    }
+    .detail__close:hover { color: var(--text-primary); }
+    .detail__desc { font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      .header, .main { padding-left: 20px; padding-right: 20px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .detail__inner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    const PRACTICE_AREAS = [
+      { id: 1,  title: 'Strategy & Advisory',        description: 'Long-range strategic planning, competitive positioning, and executive advisory services to help organizations define and achieve their most important goals.' },
+      { id: 2,  title: 'Digital Transformation',     description: 'End-to-end guidance on modernizing operations, reimagining customer journeys, and embedding digital capabilities across the enterprise.' },
+      { id: 3,  title: 'Technology & Innovation',    description: 'Identifying and implementing emerging technologies — from AI to cloud architecture — that create durable competitive advantage.' },
+      { id: 4,  title: 'Finance & Risk Management',  description: 'Financial modeling, capital allocation, risk frameworks, and treasury advisory to strengthen financial resilience and performance.' },
+      { id: 5,  title: 'Operations Excellence',      description: 'Process redesign, lean methodology, and performance management systems that drive efficiency and quality at every level of the organization.' },
+      { id: 6,  title: 'Human Capital',              description: 'Talent strategy, organizational design, leadership development, and workforce transformation to build the capabilities needed for growth.' },
+      { id: 7,  title: 'Mergers & Acquisitions',     description: 'Full M&A lifecycle support — from target screening and due diligence through post-merger integration — to capture deal value.' },
+      { id: 8,  title: 'Supply Chain & Logistics',   description: 'Network design, procurement optimization, and resilience planning to create agile, cost-effective supply chains.' },
+      { id: 9,  title: 'Customer Experience',        description: 'Voice-of-customer research, journey mapping, and CX strategy to deepen loyalty, reduce churn, and grow revenue.' },
+      { id: 10, title: 'Data & Analytics',           description: 'Data strategy, governance frameworks, and advanced analytics capabilities that convert raw information into actionable business insight.' },
+      { id: 11, title: 'Cybersecurity',              description: 'Threat assessment, security architecture, incident response planning, and compliance programs to protect critical assets and build stakeholder trust.' },
+      { id: 12, title: 'Regulatory & Compliance',    description: 'Regulatory mapping, compliance program design, and audit readiness across industries and jurisdictions.' },
+      { id: 13, title: 'Marketing & Growth',         description: 'Go-to-market strategy, brand positioning, and growth marketing programs that accelerate revenue and expand market share.' },
+      { id: 14, title: 'Sustainability & ESG',       description: 'ESG strategy, materiality assessments, reporting frameworks, and sustainability roadmaps aligned to global standards and investor expectations.' },
+      { id: 15, title: 'Healthcare Advisory',        description: 'Clinical operations, health system strategy, payer-provider dynamics, and life sciences advisory for organizations navigating a complex sector.' },
+      { id: 16, title: 'Real Estate & Infrastructure', description: 'Portfolio strategy, asset management, and infrastructure planning for owners, developers, and investors across asset classes.' },
+      { id: 17, title: 'Legal & Governance',         description: 'Corporate governance design, legal operations optimization, and contract lifecycle management to reduce risk and improve decision-making.' },
+      { id: 18, title: 'Restructuring & Turnaround', description: 'Rapid stabilization, operational restructuring, and financial workouts for organizations facing distress or underperformance.' },
+      { id: 19, title: 'Private Equity Support',     description: 'Value creation planning, 100-day programs, and portfolio company performance improvement for PE-backed businesses at every stage.' },
+      { id: 20, title: 'Public Sector',              description: 'Policy design, program delivery, and digital modernization for government agencies, nonprofits, and mission-driven organizations.' },
+      { id: 21, title: 'Family Office Services',     description: 'Governance, investment strategy, succession planning, and operational support tailored to the unique complexities of family enterprises.' },
+      { id: 22, title: 'International Expansion',    description: 'Market entry strategy, cross-border M&A, regulatory navigation, and on-the-ground operational support for organizations expanding globally.' },
+    ]
+
+    function App() {
+      const [selected, setSelected] = React.useState(null)
+
+      const handleSelect = (area) => {
+        setSelected(selected?.id === area.id ? null : area)
+      }
+
+      return (
+        <div className="app">
+          <header className="header">
+            <div className="logo">Infinity<span>22</span></div>
+            <p className="tagline">Our Practice Areas</p>
+          </header>
+
+          <main className="main">
+            <div className="grid">
+              {PRACTICE_AREAS.map((area) => (
+                <button
+                  key={area.id}
+                  className={`card ${selected?.id === area.id ? 'active' : ''}`}
+                  onClick={() => handleSelect(area)}
+                >
+                  <span className="card__number">{String(area.id).padStart(2, '0')}</span>
+                  <span className="card__title">{area.title}</span>
+                </button>
+              ))}
+            </div>
+
+            {selected && (
+              <div className="detail" key={selected.id}>
+                <div className="detail__inner">
+                  <div className="detail__header">
+                    <span className="detail__number">{String(selected.id).padStart(2, '0')}</span>
+                    <h2 className="detail__title">{selected.title}</h2>
+                    <button className="detail__close" onClick={() => setSelected(null)}>×</button>
+                  </div>
+                  <p className="detail__desc">{selected.description}</p>
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      )
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+  </script>
+</body>
+</html>
